@@ -1,0 +1,18 @@
+#board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: 100%;
+    max-width: 480px;
+}
+
+#board div {
+    aspect-ratio: 1/1;
+}
+
+.light-square {
+    background-color: #f0d9b5;
+}
+
+.dark-square {
+    background-color: #b58863;
+}
