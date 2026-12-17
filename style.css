@@ -3,10 +3,12 @@
     grid-template-columns: repeat(8, 1fr);
     width: 100%;
     max-width: 480px;
+    margin: 0 auto;
 }
 
 #board div {
     aspect-ratio: 1/1;
+    text-align: center;
 }
 
 .light-square {
@@ -15,4 +17,17 @@
 
 .dark-square {
     background-color: #b58863;
+}
+
+.piece {
+    font-size: min(10vw, 48px);
+}
+
+.light-piece {
+    color: white;
+    text-shadow: 2px 2px 1px black;
+}
+
+.dark-piece { 
+    color: #222;
 }
