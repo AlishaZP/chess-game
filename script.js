@@ -21,6 +21,10 @@ for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
         const letter = letters[column - 1]; /* array starts from 0 */
         square.dataset.name = letter + row; /* letter and rank */
 
+        square.addEventListener("click", function() {
+            console.log(square.dataset.name)
+        })
+
         /* use rank to get piece */
         const piece = game.get(letter + row); 
         if (piece) {
