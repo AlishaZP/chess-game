@@ -22,25 +22,30 @@ for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
         square.dataset.name = letter + row; /* letter and rank */
 
         square.addEventListener("click", function() {
-            console.log(square.dataset.name)
+            console.log(square.dataset.name);
+            const moves = game.moves({"square": square.dataset.name, verbose: true}); 
+            console.log(moves);
+            for (const move of moves) {
+                console.log(move.to);
+                const target = document.querySelector(`[data-name="${move.to}"]`);
+                target.classList.add('highlight'); /* add target square to class */
+            }
         })
 
         /* use rank to get piece */
         const piece = game.get(letter + row); 
         if (piece) {
-            square.classList.add('piece')
+            square.classList.add('piece');
             square.textContent = symbols[piece.type]; /* if piece for square, make the text of div = type of piece */
             
             if (piece.color == 'w') {
-                square.classList.add('light-piece')
+                square.classList.add('light-piece');
             }
             else {
-                square.classList.add('dark-piece')
+                square.classList.add('dark-piece');
             }
         }
 
-        
-
-        board.appendChild(square)
+        board.appendChild(square);
     }
 }
