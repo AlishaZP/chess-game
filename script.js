@@ -8,13 +8,37 @@ const letters = 'abcdefgh';
 const board = document.getElementById('board');
 
 function showTurn () {
-    if (game.turn() == 'w') {
-        document.getElementById("turn").textContent = "White's turn";
+    const turnMessage = document.getElementById("turn");
+    if (game.isGameOver()) {
+        if (game.isCheckmate()) {
+            if (game.turn() == 'w') {
+                turnMessage.textContent = "Black wins!";
+            }
+            else {
+                turnMessage.textContent = "White wins!";
+            }
+        }
+        if (game.isStalemate()) {
+            turnMessage.textContent = "Draw by stalemate";
+        }
+        if (game.isDrawByFiftyMoves()) {
+            turnMessage.textContent = "Draw by 50-move rule";
+        }
+        if (game.isInsufficientMaterial()) {
+            turnMessage.textContent = "Draw by insufficient material";
+        }
+        if (game.isThreefoldRepetition()) {
+            turnMessage.textContent = "Draw by threefold repetition";
+        }
     }
     else {
-        document.getElementById("turn").textContent = "Black's turn";
+        if (game.turn() == 'w') {
+            turnMessage.textContent = "White's turn";
+        }
+        else {
+            turnMessage.textContent = "Black's turn";
+        }
     }
-
 }
 
 function clearHighlights () { /* clearing the highlighted squares */
@@ -75,7 +99,6 @@ for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
                 selectedSquare = square.dataset.name; /* takes the square you are on currently */
                 const moves = game.moves({"square": square.dataset.name, verbose: true}); 
                 console.log(moves);
-
                 clearHighlights();
 
                 for (const move of moves) {
