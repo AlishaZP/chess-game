@@ -7,6 +7,16 @@ let selectedSquare = null;
 const letters = 'abcdefgh';
 const board = document.getElementById('board');
 
+function showTurn () {
+    if (game.turn() == 'w') {
+        document.getElementById("turn").textContent = "White's turn";
+    }
+    else {
+        document.getElementById("turn").textContent = "Black's turn";
+    }
+
+}
+
 function clearHighlights () { /* clearing the highlighted squares */
     const highlights = document.querySelectorAll(".highlight"); /* list of all highlighted squares */
     for (const highlighted of highlights) {
@@ -34,6 +44,7 @@ function drawPieces () {
             }
         }
     }
+    showTurn();
 }
 
 for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
