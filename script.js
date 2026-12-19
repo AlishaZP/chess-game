@@ -14,6 +14,28 @@ function clearHighlights () { /* clearing the highlighted squares */
     }
 }
 
+function drawPieces () {
+    const squares = document.querySelectorAll(".light-square, .dark-square") /* light or dark square */
+    for (const square of squares) {
+        square.textContent = '' /* clearing the text */
+        square.classList.remove("light-piece", "piece", "dark-piece") /* clears class fields */
+
+        const piece = game.get(square.dataset.name)
+
+        if (piece) {
+            square.classList.add('piece');
+            square.textContent = symbols[piece.type]; /* if piece for square, make the text of div = type of piece */
+            
+            if (piece.color == 'w') {
+                square.classList.add('light-piece');
+            }
+            else {
+                square.classList.add('dark-piece');
+            }
+        }
+    }
+}
+
 for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
     for (let column = 1; column < 9; column++) { 
         const square = document.createElement('div');
@@ -34,6 +56,7 @@ for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
 
             if (selectedSquare && square.classList.contains('highlight')) { /* you have clicked and it is highlighted, so move */
                 game.move({from: selectedSquare, to: square.dataset.name});
+                drawPieces();
                 selectedSquare = null;
                 clearHighlights();
             }
@@ -51,21 +74,9 @@ for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
                 }
             }
         })
-
-        /* use rank to get piece */
-        const piece = game.get(letter + row); 
-        if (piece) {
-            square.classList.add('piece');
-            square.textContent = symbols[piece.type]; /* if piece for square, make the text of div = type of piece */
-            
-            if (piece.color == 'w') {
-                square.classList.add('light-piece');
-            }
-            else {
-                square.classList.add('dark-piece');
-            }
-        }
-
         board.appendChild(square);
     }
 }
+drawPieces();
+
+
