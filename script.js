@@ -12,6 +12,7 @@ const gameBoard = document.getElementById('game-board');
 function startGame () {
     gameBoard.classList.remove("hidden");
     buttons.classList.add("hidden"); /* buttons are hidden, game is shown */
+    drawBoard();
 }
 
 let myColour = null;
@@ -91,63 +92,72 @@ function drawPieces () {
     showTurn();
 }
 
-for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
-    for (let column = 1; column < 9; column++) { 
-        const square = document.createElement('div');
-        /* even, then dark */
-        /* odd, then light */
-        if ((row + column) % 2 == 0) { 
-            square.className = 'dark-square'; 
-        }
-        else {
-            square.className = 'light-square'; 
-        }
+function drawBoard() {
+    let rows = [8, 7, 6, 5, 4, 3, 2, 1];
+    let columns = [1, 2, 3, 4, 5, 6, 7, 8];
 
-        const letter = letters[column - 1]; /* array starts from 0 */
-        square.dataset.name = letter + row; /* letter and rank */
-
-        square.addEventListener("click", function() {
-            console.log(square.dataset.name); /* the new square */
-
-            if (myColour != game.turn()) {
-                return;
-            }
-            
-            let promotedPiece = 'q';
-            if (selectedSquare && square.classList.contains('highlight')) { /* you have clicked and it is highlighted, so move */
-                if (game.get(selectedSquare).type == 'p' && (row == 8 || row == 1)) { /* pawn and it's going to the last rank */
-                    promotedPiece = prompt("Promote to: q (queen), r (rook), b (bishop) or n (knight)");
-                    const possiblePromotions = ["q", "r", "b", "n"];
-                    if (!possiblePromotions.includes(promotedPiece)) {
-                        promotedPiece = 'q';
-                    }
-                }
-                game.move({from: selectedSquare, to: square.dataset.name, promotion: promotedPiece});
-                drawPieces();
-                selectedSquare = null;
-                clearHighlights();
+    if (myColour == 'b') {
+        rows.reverse();
+        columns.reverse();
+    }
+    for (const row of rows) { /* reversed if black */
+        for (const column of columns) { 
+            const square = document.createElement('div');
+            /* even, then dark */
+            /* odd, then light */
+            if ((row + column) % 2 == 0) { 
+                square.className = 'dark-square'; 
             }
             else {
-                const moves = game.moves({"square": square.dataset.name, verbose: true}); 
-                console.log(moves);
-                if (moves.length == 0) {
+                square.className = 'light-square'; 
+            }
+
+            const letter = letters[column - 1]; /* array starts from 0 */
+            square.dataset.name = letter + row; /* letter and rank */
+
+            square.addEventListener("click", function() {
+                console.log(square.dataset.name); /* the new square */
+
+                if (myColour != game.turn()) {
+                    return;
+                }
+                
+                let promotedPiece = 'q';
+                if (selectedSquare && square.classList.contains('highlight')) { /* you have clicked and it is highlighted, so move */
+                    if (game.get(selectedSquare).type == 'p' && (row == 8 || row == 1)) { /* pawn and it's going to the last rank */
+                        promotedPiece = prompt("Promote to: q (queen), r (rook), b (bishop) or n (knight)");
+                        const possiblePromotions = ["q", "r", "b", "n"];
+                        if (!possiblePromotions.includes(promotedPiece)) {
+                            promotedPiece = 'q';
+                        }
+                    }
+                    game.move({from: selectedSquare, to: square.dataset.name, promotion: promotedPiece});
+                    drawPieces();
                     selectedSquare = null;
+                    clearHighlights();
                 }
                 else {
-                    selectedSquare = square.dataset.name; /* takes the square you are on currently (as long as there is a piece) */
-                }
-                clearHighlights();
+                    const moves = game.moves({"square": square.dataset.name, verbose: true}); 
+                    console.log(moves);
+                    if (moves.length == 0) {
+                        selectedSquare = null;
+                    }
+                    else {
+                        selectedSquare = square.dataset.name; /* takes the square you are on currently (as long as there is a piece) */
+                    }
+                    clearHighlights();
 
-                for (const move of moves) {
-                    console.log(move.to);
-                    const target = document.querySelector(`[data-name="${move.to}"]`); /* first element to match */ 
-                    target.classList.add('highlight'); 
+                    for (const move of moves) {
+                        console.log(move.to);
+                        const target = document.querySelector(`[data-name="${move.to}"]`); /* first element to match */ 
+                        target.classList.add('highlight'); 
+                    }
                 }
-            }
-        })
-        board.appendChild(square);
+            })
+            board.appendChild(square);
+        }
     }
+    drawPieces();
 }
-drawPieces();
 
 
