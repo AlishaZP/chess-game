@@ -89,16 +89,29 @@ for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
         square.addEventListener("click", function() {
             console.log(square.dataset.name); /* the new square */
 
+            let promotedPiece = 'q';
             if (selectedSquare && square.classList.contains('highlight')) { /* you have clicked and it is highlighted, so move */
-                game.move({from: selectedSquare, to: square.dataset.name});
+                if (game.get(selectedSquare).type == 'p' && (row == 8 || row == 1)) { /* pawn and it's going to the last rank */
+                    promotedPiece = prompt("Promote to: q (queen), r (rook), b (bishop) or n (knight)");
+                    const possiblePromotions = ["q", "r", "b", "n"];
+                    if (!possiblePromotions.includes(promotedPiece)) {
+                        promotedPiece = 'q';
+                    }
+                }
+                game.move({from: selectedSquare, to: square.dataset.name, promotion: promotedPiece});
                 drawPieces();
                 selectedSquare = null;
                 clearHighlights();
             }
             else {
-                selectedSquare = square.dataset.name; /* takes the square you are on currently */
                 const moves = game.moves({"square": square.dataset.name, verbose: true}); 
                 console.log(moves);
+                if (moves.length == 0) {
+                    selectedSquare = null;
+                }
+                else {
+                    selectedSquare = square.dataset.name; /* takes the square you are on currently (as long as there is a piece) */
+                }
                 clearHighlights();
 
                 for (const move of moves) {
