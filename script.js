@@ -25,14 +25,6 @@ for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
         else {
             square.className = 'light-square'; 
         }
-        
-        /* variable to store first click
-        if second click == first click, remove
-        elif second click = highlighted, move
-        elif second click == another piece, show highlights
-        else, clear highlights
-        after each move, look at game and update symbols on board
-        */
 
         const letter = letters[column - 1]; /* array starts from 0 */
         square.dataset.name = letter + row; /* letter and rank */
