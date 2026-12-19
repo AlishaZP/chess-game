@@ -35,3 +35,7 @@
 .highlight { 
     background-color:#b5c2f0
 }
+
+.hidden {
+    display: none;
+}

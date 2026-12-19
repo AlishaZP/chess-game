@@ -7,9 +7,29 @@ let selectedSquare = null;
 const letters = 'abcdefgh';
 const board = document.getElementById('board');
 
+const buttons = document.getElementById('buttons');
+const gameBoard = document.getElementById('game-board');
+function startGame () {
+    gameBoard.classList.remove("hidden");
+    buttons.classList.add("hidden"); /* buttons are hidden, game is shown */
+}
+
+let myColour = null;
+const whiteButton = document.getElementById('white-button');
+const blackButton = document.getElementById('black-button');
+
+whiteButton.addEventListener("click", function() {
+    myColour = 'w';
+    startGame();
+})
+blackButton.addEventListener("click", function() {
+    myColour = 'b';
+    startGame();
+})
+
 function showTurn () {
     const turnMessage = document.getElementById("turn");
-    if (game.isGameOver()) {
+    if (game.isGameOver()) { /* detecting end of game */
         if (game.isCheckmate()) {
             if (game.turn() == 'w') {
                 turnMessage.textContent = "Black wins!";
@@ -89,6 +109,10 @@ for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
         square.addEventListener("click", function() {
             console.log(square.dataset.name); /* the new square */
 
+            if (myColour != game.turn()) {
+                return;
+            }
+            
             let promotedPiece = 'q';
             if (selectedSquare && square.classList.contains('highlight')) { /* you have clicked and it is highlighted, so move */
                 if (game.get(selectedSquare).type == 'p' && (row == 8 || row == 1)) { /* pawn and it's going to the last rank */
