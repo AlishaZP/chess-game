@@ -25,10 +25,16 @@ for (let row = 8; row > 0; row--) { /* 8, 7, 6 ... 1 */
             console.log(square.dataset.name);
             const moves = game.moves({"square": square.dataset.name, verbose: true}); 
             console.log(moves);
+
+            const highlights = document.querySelectorAll(".highlight"); /* list of all highlighted squares */
+            for (const highlighted of highlights) {
+                highlighted.classList.remove("highlight") /* remove the class off of each item */
+            }
+
             for (const move of moves) {
                 console.log(move.to);
-                const target = document.querySelector(`[data-name="${move.to}"]`);
-                target.classList.add('highlight'); /* add target square to class */
+                const target = document.querySelector(`[data-name="${move.to}"]`); /* first element to match */ 
+                target.classList.add('highlight'); 
             }
         })
 
