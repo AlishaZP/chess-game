@@ -10,6 +10,7 @@ chess-game
 ├── script.js
 ├── style.css
 ├── README.md
+├── database.rules.json
 ```
 
 ## Built with
@@ -30,6 +31,9 @@ chess-game
 - Checkmate and draw detection
 - Pawn promotion
 - Ability to choose the promoted piece
+
+## Security
+Database rules only allow saving games and each game must be a valid-length FEN
 
 ## Planned features
 - Online play
