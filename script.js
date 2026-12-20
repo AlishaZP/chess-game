@@ -18,6 +18,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+const gameRef = ref(db, 'game');
 
 const game = new Chess();
 const symbols = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
@@ -151,6 +152,7 @@ function drawBoard() {
                         }
                     }
                     game.move({from: selectedSquare, to: square.dataset.name, promotion: promotedPiece});
+                    set(gameRef, game.fen());
                     drawPieces();
                     selectedSquare = null;
                     clearHighlights();
