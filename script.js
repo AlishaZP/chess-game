@@ -1,7 +1,7 @@
 import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1/+esm';
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -33,6 +33,16 @@ function startGame () {
     gameBoard.classList.remove("hidden");
     buttons.classList.add("hidden"); /* buttons are hidden, game is shown */
     drawBoard();
+    onValue(gameRef, function(snapshot) {
+    const fen = snapshot.val();
+    if (fen == null) {
+        return;
+    }
+    else {
+        game.load(fen);
+        drawPieces();
+    }
+    })
 }
 
 let myColour = null;
