@@ -27,7 +27,7 @@ const db = getDatabase(app);
 const gameRef = ref(db, `games/${gameId}`);
 
 const game = new Chess();
-const symbols = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+const symbols = { k: '♚\uFE0E', q: '♛\uFE0E', r: '♜\uFE0E', b: '♝\uFE0E', n: '♞\uFE0E', p: '♟\uFE0E' };
 let selectedSquare = null;
 
 const letters = 'abcdefgh';

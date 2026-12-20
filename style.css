@@ -1,3 +1,7 @@
+:root {
+    color-scheme: light;
+}
+
 #board {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
