@@ -38,3 +38,4 @@ chess-game
 - Captured pieces on the side
 - History of each player's chess moves
 - Flips board for each turn
+- Change 'new game' button at the end of a game
