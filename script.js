@@ -15,10 +15,16 @@ const firebaseConfig = {
     measurementId: "G-9WKDBX744N",
     databaseURL: "https://chess-game-72f4a-default-rtdb.europe-west1.firebasedatabase.app"
 };
+const params = new URLSearchParams(window.location.search);
+let gameId = params.get('game');  /* read game id from link */
+if (!gameId) {
+    gameId = crypto.randomUUID();
+    history.replaceState(null, '', `?game=${gameId}`);
+}
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
-const gameRef = ref(db, 'game');
+const gameRef = ref(db, `games/${gameId}`);
 
 const game = new Chess();
 const symbols = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
@@ -34,14 +40,16 @@ function startGame () {
     buttons.classList.add("hidden"); /* buttons are hidden, game is shown */
     drawBoard();
     onValue(gameRef, function(snapshot) {
-    const fen = snapshot.val();
-    if (fen == null) {
-        return;
-    }
-    else {
-        game.load(fen);
-        drawPieces();
-    }
+        clearHighlights();
+        selectedSquare = null;
+        const fen = snapshot.val();
+        if (fen == null) {
+            return;
+        }
+        else {
+            game.load(fen);
+            drawPieces();
+        }
     })
 }
 
