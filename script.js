@@ -58,6 +58,14 @@ blackButton.addEventListener("click", function() {
     startGame();
 })
 
+const newGame = document.getElementById('new-game');
+newGame.addEventListener("click", function() {
+    if (confirm("Start a new game? The current progress will be lost.")) {
+        game.reset();
+        set(gameRef, game.fen());
+    }
+})
+
 function showTurn () {
     const turnMessage = document.getElementById("turn");
     if (game.isGameOver()) { /* detecting end of game */
