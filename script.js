@@ -1,5 +1,24 @@
 import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1/+esm';
 
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+    apiKey: "AIzaSyD01507MKn9qHKTdrnPGQSPbQll3udXRBY",
+    authDomain: "chess-game-72f4a.firebaseapp.com",
+    projectId: "chess-game-72f4a",
+    storageBucket: "chess-game-72f4a.firebasestorage.app",
+    messagingSenderId: "140882409723",
+    appId: "1:140882409723:web:c0859de921d830d8e7585e",
+    measurementId: "G-9WKDBX744N",
+    databaseURL: "https://chess-game-72f4a-default-rtdb.europe-west1.firebasedatabase.app"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
 const game = new Chess();
 const symbols = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
 let selectedSquare = null;
